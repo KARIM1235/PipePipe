@@ -9,19 +9,17 @@ jobs:
           submodules: false
       - name: Fix submodules to HTTPS
         run: |
-          cat .gitmodules
           sed -i 's|git@github.com:|https://github.com/|g' .gitmodules
-          cat .gitmodules
           git submodule update --init --recursive
           ls -lh PipePipeClient
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
       - name: Build
         run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls $ANDROID_HOME
           cd PipePipeClient
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace

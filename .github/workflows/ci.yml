@@ -33,6 +33,8 @@ jobs:
         run: |
           rm -rf PipePipeClient
           git clone --depth 1 https://github.com/KARIM1235/PipePipeClient.git PipePipeClient
+          rm -rf PipePipeExtractor
+          git clone --depth 1 https://github.com/InfinityLoop1308/PipePipeExtractor.git PipePipeExtractor
 
       - uses: gradle/actions/wrapper-validation@v4
 

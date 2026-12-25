@@ -10,12 +10,12 @@ jobs:
       - name: Fix submodules to HTTPS
         run: |
           sed -i 's|git@github.com:|https://github.com/|g' .gitmodules
-          git submodule update --init --recursive
+          git submodule update --init --remote --recursive
           ls -lh PipePipeClient
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 25
       - name: Build
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"

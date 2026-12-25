@@ -35,7 +35,11 @@ jobs:
           git clone --depth 1 https://github.com/KARIM1235/PipePipeClient.git PipePipeClient
           rm -rf PipePipeExtractor
           git clone --depth 1 https://github.com/InfinityLoop1308/PipePipeExtractor.git PipePipeExtractor
-
+     
+      - name: Remove Recommended Lives from code
+        run: |
+          grep -rl "Recommended Lives" PipePipeClient PipePipeExtractor | xargs sed -i '/Recommended Lives/d' || true
+          grep -rl "RECOMMENDED_LIVES" PipePipeClient PipePipeExtractor | xargs sed -i '/RECOMMENDED_LIVES/d' || true
       - uses: gradle/actions/wrapper-validation@v4
 
       - name: Create and checkout branch

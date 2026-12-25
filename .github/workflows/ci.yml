@@ -29,6 +29,11 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Use my edited PipePipeClient
+        run: |
+          rm -rf PipePipeClient
+          git clone --depth 1 https://github.com/KARIM1235/PipePipeClient.git PipePipeClient
+
       - uses: gradle/actions/wrapper-validation@v4
 
       - name: Create and checkout branch

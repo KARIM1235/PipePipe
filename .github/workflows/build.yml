@@ -16,11 +16,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      - name: Remove Search
-        run: |
-          find PipePipeClient/app/src/main/res/menu -name "*.xml" -exec sed -i '/action_search/,/\/>/d' {} \;
-          grep -r "action_search" PipePipeClient/app/src/main/res/menu || echo "Search removed from all menus"
-          cat PipePipeClient/app/src/main/res/menu/menu_main_fragment.xml
+      - name: Remove Search        
+        run: sed -i '/action_search/,/\/>/d' PipePipeClient/app/src/main/res/menu/menu_main_fragment.xml
       - name: Build
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"

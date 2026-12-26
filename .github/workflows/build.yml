@@ -18,6 +18,17 @@ jobs:
           java-version: 25
       - name: Remove Search        
         run: sed -i '/action_search/,/\/>/d' PipePipeClient/app/src/main/res/menu/menu_main_fragment.xml
+      - name: Block Search Completely
+        run: |
+          python3 << 'PY'
+          import re, pathlib
+          p = pathlib.Path("PipePipeClient/app/src/main/java/org/schabi/newpipe/util/NavigationHelper.java")
+          t = p.read_text()
+          t = re.sub(r'(public static void openSearchFragment\(.*?\{)', r'\1 if (true) return;', t, count=1, flags=re.S)
+          t = re.sub(r'(public static void openChannelSearchFragment\(.*?\{)', r'\1 if (true) return;', t, count=1, flags=re.S)
+          p.write_text(t)
+          print("Search blocked")
+          PY
       - name: Build
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"

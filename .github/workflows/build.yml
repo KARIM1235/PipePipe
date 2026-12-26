@@ -16,6 +16,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
+      - name: Remove Search
+        run: sed -i '/action_search/,/\/>/d' PipePipeClient/app/src/main/res/menu/menu_main_fragment.xml
       - name: Build
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
